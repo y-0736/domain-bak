@@ -1,0 +1,21 @@
+name: Domain karsilastir
+on:
+  workflow_dispatch:
+    inputs:
+      isim:
+        description: "Domain ismi (ornek: noffey)"
+        required: true
+      uzantilar:
+        description: "Uzantilar"
+        default: "com,net,shop,store"
+permissions:
+  contents: read
+jobs:
+  bak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python domain_karsilastir.py "$ISIM" "$UZANTILAR"
+        env:
+          ISIM: ${{ inputs.isim }}
+          UZANTILAR: ${{ inputs.uzantilar }}
